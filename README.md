@@ -2,7 +2,7 @@
 
 **Authors:** João Matias, Mattia Pensa and João Santos (students 75853, 73842, 75712), with equal contributions.
 
-This repository is the project: code, trained policies, calibration, logs and results. The report is delivered separately.
+This repository is the project: code, trained policies, calibration, logs and results. 
 
 ## What the system does
 
