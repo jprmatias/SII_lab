@@ -1,0 +1,80 @@
+{
+  "created": "2026-11-24T11:18:33",
+  "port": "/dev/ttyACM0",
+  "convention": "rad = sign * (ticks - zero_ticks) * 2*pi/4096 ; zero = middle pose",
+  "zero_ticks": {
+    "shoulder_pan": 1964.3,
+    "shoulder_lift": 2098.4,
+    "elbow_flex": 2083.3,
+    "wrist_flex": 1958.4,
+    "wrist_roll": 3056.0
+  },
+  "signs": {
+    "shoulder_pan": 1,
+    "shoulder_lift": 1,
+    "elbow_flex": 1,
+    "wrist_flex": 1,
+    "wrist_roll": 1
+  },
+  "gripper_closed_ticks": 1898.0,
+  "gripper_open_ticks": 3597.0,
+  "board_offset_m": [
+    0.0168,
+    -0.0006
+  ],
+  "ajustes": [
+    {
+      "created": "2026-11-24T11:56:27",
+      "from_report": "verificacao_20261124_115148.json",
+      "touches_used": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "correction_deg": {
+        "shoulder_pan": -1.223,
+        "shoulder_lift": -0.019,
+        "elbow_flex": -1.252,
+        "wrist_flex": 1.201
+      },
+      "board_offset_change_m": [
+        0.0087,
+        0.0042
+      ]
+    },
+    {
+      "created": "2026-11-24T14:11:02",
+      "gripper_cube_ticks": 2114.0,
+      "readings": [
+        2114.0,
+        2114.0,
+        2114.0
+      ]
+    },
+    {
+      "created": "2026-12-11T11:37:50",
+      "from_report": "verificacao_20261211_113539_corrigido.json",
+      "touches_used": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "correction_deg": {
+        "shoulder_pan": 6.114,
+        "shoulder_lift": -6.549,
+        "elbow_flex": 0.431,
+        "wrist_flex": 6.495
+      },
+      "board_offset_change_m": [
+        0.0081,
+        -0.0048
+      ]
+    }
+  ],
+  "gripper_cube_ticks": 2114.0
+}

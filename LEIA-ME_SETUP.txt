@@ -1,0 +1,294 @@
+CÉLULA SII COM O SO-101 - SETUP E TESTES NO ROBÔ
+================================================
+
+O ciclo completo corre num SO-101 real:
+
+  1. A câmara fixa encontra um cubo branco com uma face de cor, pousado na cartolina rosa.
+  2. Uma política de RL (PPO, treinada em MuJoCo Playground) apanha o cubo e leva-o ao
+     ponto de inspeção.
+  3. O braço mostra as faces do cubo à câmara, e o color_detection decide:
+       - vermelho = OK
+       - verde ou azul = REWORK
+       - sem cor confirmada = REWORK
+  4. Opcionalmente, o braço larga o cubo no contentor certo, por movimento programado ou
+     pela política v8.
+
+
+1. O QUE VEM NA PASTA
+-------------------
+
+  SII_lab_75853_73842_75712/
+    README.md             resumo do projeto (EN)
+    LEIA-ME_SETUP.txt     este ficheiro
+    sii_rl/               o projeto
+      real/               TUDO o que corre no robô (scripts + README.md e QUALITY_GATE.md
+                          com mais detalhe)
+      calibration/        calibração deste braço e desta câmara
+                          (follower_zero.json, camara.json)
+      policies/           v7.1 (pick-up, por defeito), v7 (a anterior) e v8 (transporte
+                          para os contentores)
+      models/             modelo MuJoCo do SO-101 (usado para cinemática e limites)
+      sii_cell.py, train_sii.sh, export_policy.py, testar_controlo_sim.py
+                          treino/simulação (não é preciso para o robô)
+    color_detection/      pacote de decisão de cor (quality gate)
+
+IMPORTANTE: sii_rl e color_detection têm de ficar lado a lado na mesma pasta. O
+real/qualidade.py procura o color_detection na pasta acima de sii_rl.
+
+
+2. SETUP DO PC (uma vez, ~30 min)
+---------------------------------
+
+Foi tudo testado em Windows 11 + WSL2 (Ubuntu), com o braço e a câmara passados ao WSL com
+o usbipd.
+
+2.1 Pasta
+  Copiem a pasta, por exemplo, para C:\Users\<voce>\Desktop\SII_lab_75853_73842_75712
+  No WSL, essa pasta fica em /mnt/c/Users/<voce>/Desktop/SII_lab_75853_73842_75712
+
+2.2 Ambiente Python (no WSL, Python 3.12)
+
+  sudo apt update && sudo apt install -y python3.12-venv v4l-utils
+  python3.12 -m venv ~/venvs/lerobot
+  source ~/venvs/lerobot/bin/activate
+  cd /mnt/c/Users/<voce>/Desktop/SII_lab_75853_73842_75712/sii_rl
+  pip install --extra-index-url https://download.pytorch.org/whl/cpu -r real/requirements-robot-lock.txt
+  sudo usermod -aG dialout,video $USER
+
+  O último comando dá acesso às portas série (braço) e à câmara. Depois dele, fechem e voltem a abrir o WSL.
+
+  Se o ficheiro "lock" der problemas, chega instalar o essencial:
+  pip install lerobot==0.6.1 mujoco==4.0.1 opencv-python-headless numpy==2.2.6
+
+2.3 Ligar o braço e a câmara ao WSL
+  Numa PowerShell como administrador, no Windows:
+
+  usbipd list
+  usbipd bind --busid <BUSID>
+  usbipd attach --wsl --busid <BUSID>
+
+  - usbipd list mostra os BUSID do braço (USB serial) e da câmara.
+  - usbipd bind só é preciso da 1ª vez, para cada um.
+  - usbipd attach é preciso sempre que se ligam os USB.
+
+  No WSL, confirmem com: ls /dev/ttyACM* /dev/video*
+  A câmara costuma ser /dev/video0.
+  Se o usbipd não existir: winget install usbipd
+
+2.4 Verificações sem robô (2 min)
+
+  source ~/venvs/lerobot/bin/activate
+  cd /mnt/c/Users/<voce>/Desktop/SII_lab_75853_73842_75712/sii_rl
+  python real/politica.py
+  python real/executar_pick.py --simulado --cubo 14 0
+
+  - O politica.py é o teste "golden": tem de acabar com "OK: igual ao ambiente de treino".
+  - O executar_pick.py --simulado corre o ciclo todo com um braço simulado. Tem de acabar
+    com "SUCESSO".
+
+
+3. NO LABORATÓRIO: ANTES DE LIGAR O TORQUE
+------------------------------------------
+
+SEGURANÇA:
+  - Esteja SEMPRE alguém com a mão na alimentação do braço.
+  - Ctrl+C pára o braço onde está, e ele fica a segurar.
+  - No fim, o programa pede ENTER para voltar ao repouso e outro ENTER para desligar o
+    torque. Segurem o braço quando o torque desligar.
+
+3.1 Qual porta é o braço (Follower)
+
+  python real/identificar_porta.py /dev/ttyACM0 /dev/ttyACM1
+
+  O Follower é o que está a ~12 V. Nos comandos seguintes uso /dev/ttyACM0; troquem se
+  for o outro.
+
+3.2 Calibração das juntas
+  Já está feita (calibration/follower_zero.json) e serve enquanto os motores não forem
+  desmontados. O teste A (secção 4) confirma-a. Se o erro for grande, sigam o
+  sii_rl/real/README.md, passos 1 a 3b.
+
+3.3 Câmara e cartolina
+  A cartolina rosa A4 fica presa por baixo da base do robô. A câmara está fixa à frente
+  do robô, virada para ele.
+
+  python real/camara.py --camera /dev/video0
+
+  - Corram-no com um cubo na cartolina. Grava a imagem anotada em
+    calibration/camara_anotada.png.
+  - Vejam a imagem: a cartolina deve estar contornada e o cubo encontrado.
+  - O programa confirma sozinho que a borda da cartolina mais afastada do robô está onde
+    foi gravada ("Borda de cima da cartolina no sítio gravado: OK"). Se disser que está a
+    mais de 5 mm, a câmara ou a cartolina mexeram: as posições do cubo saem erradas e o
+    braço falha o cubo. O executar_pick.py recusa-se a correr nesse caso.
+  - SE A CÂMARA OU A CARTOLINA MUDARAM DE SÍTIO, gravem de novo os cantos e as medidas.
+    ANTES, TIREM AS CARTOLINAS LATERAIS (encostadas, a câmara vê as três como uma só e
+    gravaria os cantos errados; o programa recusa-se). Cartolina sem nada por cima:
+
+      python real/camara.py --camera /dev/video0 --fixar-cartolina
+      python real/camara.py --medir-cartolina 20.2 -0.1
+
+    Depois voltem a pôr as cartolinas laterais.
+    O primeiro número é a distância, em cm, da FRENTE DA BASE à BORDA DA CARTOLINA MAIS
+    AFASTADA DO ROBÔ. O segundo é o desvio, em cm, do centro da cartolina em relação à
+    linha central do robô. 20.2 e -0.1 são os valores atuais. Meçam com a régua.
+  - Teste rápido: ponham o cubo num ponto medido à régua. A posição que o programa mostra
+    deve estar a menos de ~1 cm.
+
+3.4 Contentores (só para a largada)
+  - São dois contentores brancos, SEMPRE DENTRO DAS CARTOLINAS ROSA LATERAIS. As
+    cartolinas laterais ficam ao alto, encostadas à cartolina do pick-up, centradas a
+    ~12 cm da frente da base.
+  - Cada contentor leva FITA PRETA MATE (~2 cm de altura) na PAREDE DA FRENTE (a mais
+    afastada do robô, do lado da câmara), a meia altura e centrada, com ~1 cm de branco
+    à volta:
+      REWORK = UMA tira de ~8 cm
+      OK     = DUAS tiras de ~3 cm, com ~2 cm de espaço entre elas
+  - Não é preciso medir posições: a câmara encontra os contentores pela fita. Só se grava
+    o tamanho, uma vez (lado exterior e altura da parede, em cm):
+
+      python real/contentores.py --tamanho 12.5 4.4
+      python real/contentores.py
+
+    O primeiro comando grava o tamanho (usem os valores reais). O segundo tira uma foto e
+    mostra onde estão o OK e o REWORK.
+  - Têm de sair os dois, e "largada programada: OK" para cada um. A imagem fica em
+    logs_real/ultimos_contentores.png: a rosa as tiras de fita aceites, a laranja as
+    manchas escuras rejeitadas.
+  - Os contentores podem trocar de lado ou mudar de sítio dentro das cartolinas laterais
+    entre ciclos, sem fazer nada.
+
+
+4. TESTES NO ROBÔ (por esta ordem)
+----------------------------------
+
+Antes de cada teste:
+  - o braço dobrado em repouso, com a garra fora da cartolina;
+  - o cubo nos 10 cm da cartolina mais afastados do robô, de preferência perto da linha
+    central (até ~5 cm para cada lado): nos cantos da zona o pick-up falha mais vezes à
+    primeira (acaba por apanhar, mas demora mais);
+  - o portátil ligado ao CARREGADOR (em bateria a comunicação com os motores atrasa e o
+    braço anda aos solavancos).
+  - nada mais em cima da cartolina.
+
+VÍDEO AO VIVO: durante os testes com câmara, abram http://localhost:8090 no browser do
+Windows. Mostra o cubo, a decisão de cor e a fase em que o ciclo está.
+
+PREPARAR A CÉLULA (antes de cada sessão; só a câmara, o braço não mexe)
+  python real/preparar_celula.py
+  Abram http://localhost:8090: as zonas aparecem desenhadas (azul = zona de pick,
+  verde = onde apanha melhor à primeira, laranja = onde pode estar o centro de cada
+  contentor, tracejado branco = cartolinas dos contentores) e, em baixo, uma lista que
+  fica toda verde quando a cartolina, o cubo, os dois contentores e o carregador estão
+  bem. Mexam no cubo e nos contentores até estar tudo verde, Ctrl+C, e corram o teste.
+  (--sem-contentores para quem só vai fazer o pick-up.) As mesmas zonas aparecem no
+  vídeo ao vivo durante o ciclo.
+
+TESTE A - só movimentos
+  python real/executar_pick.py --port /dev/ttyACM0 --so-hover
+  Liga o torque sem saltos, vai devagar à pose inicial, mostra o erro por junta (deve ser
+  de poucos graus) e volta.
+
+TESTE B - pick-up com o cubo medido à régua
+  python real/executar_pick.py --port /dev/ttyACM0 --cubo 14 5
+  Os números são a posição do cubo em cm: x a partir da frente da base, y a partir da
+  linha central. Agarra o cubo, levanta-o e segura-o 2 s no ponto de inspeção.
+
+TESTE C - ciclo completo com câmara
+  python real/executar_pick.py --port /dev/ttyACM0
+  Verifica a cor com o cubo na cartolina, faz o pick-up e as vistas de inspeção, e dá a
+  DECISÃO OK/REWORK.
+
+TESTE D - + largada programada (sem RL)
+  python real/executar_pick.py --port /dev/ttyACM0 --largada programada
+  O mesmo que o C, e depois larga o cubo no contentor da decisão, por movimento programado.
+
+TESTE E - + largada pela política v8 (RL)
+  python real/executar_pick.py --port /dev/ttyACM0 --largada rl
+  O mesmo, mas a v8 leva o cubo ao contentor. O programa abre a garra quando o cubo está a
+  menos de 1 cm do ponto de largada.
+
+Notas:
+  - O braço anda a 10 graus/s (a velocidade do treino), por isso um pick-up demora uns
+    15-30 s.
+  - A garra tem pinças de TPU, por isso o motor não sente o cubo. Se a câmara vir o cubo
+    ainda na mesa depois de o braço subir, a política tenta outra vez.
+  - A largada SÓ acontece se a câmara encontrar os dois contentores (uma marca REWORK e uma
+    OK), no início e outra vez antes de largar, no mesmo sítio. Se não encontrar, ou se
+    os contentores mexeram a meio do ciclo, o braço fica a segurar o cubo. Isso é de
+    propósito.
+  - Para testar só uma cor, ponham a face de cor virada para cima: a decisão sai logo na
+    verificação com o cubo na cartolina.
+  - A largada pela v8 (teste E) correu bem no braço real a 11/12 (cubo a 0,3-0,5 cm do
+    centro do contentor).
+  - O pick-up usa a v7.1 por defeito. Para voltar à v7 anterior, acrescentem:
+      --policy policies/sii_pick_cube_v7_model1600.deploy.npz
+
+
+5. SE ALGO CORRER MAL
+---------------------
+
+- "Permission denied: /dev/ttyACM0"
+    sudo usermod -aG dialout $USER e reabrir o WSL.
+    Só para hoje, também serve: sudo chmod 666 /dev/ttyACM0
+
+- "Não consegui abrir a câmara /dev/video0" (com "can't be used to capture by name")
+    Falta a permissão da câmara: sudo usermod -aG video $USER, depois no PowerShell
+    wsl --shutdown, reabrir o Ubuntu e voltar a fazer os dois usbipd attach.
+    Só para hoje, também serve: sudo chmod 666 /dev/video0 /dev/video1
+
+- A câmara não abre, ou as imagens saem verdes
+    Confirmar o usbipd attach da câmara. O programa usa MJPG a 1280x720; não mudar de
+    resolução.
+
+- "A cartolina foi fixada a ... mas a imagem tem ..."
+    python real/camara.py --camera /dev/video0 --fixar-cartolina
+
+- O cubo não é encontrado
+    O cubo tem de estar dentro da cartolina, sem nada branco a tocar-lhe (papéis, cabos,
+    mãos). Ver a imagem anotada em logs_real/.
+
+- CUBE_NOT_ISOLATED na decisão de cor
+    Há algo branco perto do cubo na imagem: limpar a cartolina.
+
+- "Contentores não encontrados"
+    Ver logs_real/bins_*.png. Cada tira de fita deve aparecer contornada a rosa. Se
+    aparecer a laranja (rejeitada), confirmar que a fita é preta mate, tem ~2 cm de altura,
+    está direita e na parede da frente, e tem branco à volta. Também falha se um contentor
+    estiver fora das cartolinas laterais, ou se houver duas marcas iguais.
+
+- "Movimento recusado: fora do alcance" ou "a garra passaria a X mm da mesa"
+    É uma proteção: o braço não se mexe. Verificar a calibração (teste A) e as posições.
+
+- O braço vê bem o cubo mas falha-o (ou acaba em "tempo esgotado")
+    Não mexe no robô, só lê o registo do último pick:
+      python real/analisar_pick.py
+    Diz se o COMANDO chegou por cima do cubo, se o BRAÇO o seguiu e se alguma junta ficou
+    presa num limite que o treino não tinha. Nota: "range" alto no "Filtro de segurança" é
+    normal na v7 (em simulação também acontece em ~70% dos passos); não é sinal de erro.
+    Depois façam o teste B com o cubo no mesmo sítio medido à régua: se o B apanhar, o
+    problema é a posição que a câmara dá (refazer --fixar-cartolina / --medir-cartolina).
+
+- O braço faz algo estranho
+    Ctrl+C; se for preciso, cortar a alimentação.
+
+
+6. O QUE MANDAR DE VOLTA DEPOIS DOS TESTES
+------------------------------------------
+
+A pasta sii_rl/logs_real/ guarda, de cada execução:
+  - pick_*.npz: juntas, alvos e posição estimada do cubo;
+  - gate_*.json: as decisões de cor e a largada;
+  - as imagens .png de cada vista e dos contentores.
+
+Zipem essa pasta e enviem-na, com uma nota do que aconteceu em cada teste.
+
+
+7. MAIS DETALHE
+---------------
+
+- sii_rl/real/README.md (PT): calibração passo a passo, o pick-up e a largada (passo 6).
+- sii_rl/real/QUALITY_GATE.md (EN): como funciona a decisão de cor, as vistas de inspeção
+  e os contentores.
+- sii_rl/README.md (PT): o treino em simulação. Só é preciso para voltar a treinar: usa
+  outro ambiente, Python 3.13 com GPU e sii_rl/requirements-lock.txt.

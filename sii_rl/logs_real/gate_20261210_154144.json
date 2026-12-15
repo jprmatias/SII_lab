@@ -1,0 +1,50 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1531
+  },
+  "views": [],
+  "decision": null,
+  "decided_at": null,
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        11.7,
+        -23.9
+      ],
+      "robot_m": [
+        0.1903,
+        -0.2351
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.4,
+        23.7
+      ],
+      "robot_m": [
+        0.1774,
+        0.2414
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": null,
+  "stop_reason": "Movimento recusado: a garra passaria a -12 mm da mesa.",
+  "cube_start": [
+    0.21477443918799582,
+    0.05988177793464185,
+    0.0125
+  ]
+}

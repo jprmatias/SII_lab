@@ -1,0 +1,44 @@
+CLASSICAL AUTOMATION vs REINFORCEMENT LEARNING (text for the report, simulation results)
+
+Figure: comparacao_classico_rl_en.png
+
+Pose-variation benchmark. The pick-up stage was compared in the MuJoCo model of the cell for
+three controllers: (i) the fixed trajectory proposed as the classical baseline, (ii) the same
+scripted motion planned at the cube position measured by the camera, and (iii) the learned
+policy (v7.1). The second was added to separate the effect of learning from the effect of
+simply knowing where the cube is. All controllers used the same speed limit (10 deg/s), time
+limit (29 s) and cube poses; (ii) and (iii) received the same camera position with the same
++-8 mm error. Each cell has 102 trials. Success means that the cube was held within 5 cm of
+the inspection point for 2 s.
+
+Success rate (%), well-calibrated joints / +-2 deg joint-zero error
+                           Nominal   10 mm     20 mm     Yaw 15    Yaw 30    Whole zone
+Fixed classical            100       79        32        100       100       1
+Camera-guided classical    100/96    100/97    100/94    97/96     93/80     93/80
+RL (v7.1)                  100/98    99/97     100/97    100/96    100/96    100/95
+
+Success at the first attempt (%)
+Fixed classical            100       79        32        100       100       1
+Camera-guided classical    100/95    100/96    100/92    94/89     78/64     83/73
+RL (v7.1)                  87/76     81/76     89/75     82/73     70/61     68/60
+
+Discussion. The fixed trajectory is fully reliable at its nominal position but drops to 32%
+with a 20 mm offset, which confirms the limitation expected in the proposal. Most of that
+loss is recovered by using the camera, without any learning: up to 20 mm the camera-guided
+classical controller matches the learned policy. The advantage of RL appears in the harder
+conditions: a cube rotated by 30 deg or placed anywhere in the zone with imperfect joint
+calibration (95-96% against 80%). This advantage comes from recovery rather than precision:
+RL succeeds less often at the first attempt than the camera-guided controller, but it reacts
+to a missed grasp and finishes within the time limit. For a fixed, well-positioned part the
+classical solution is therefore preferable, being simpler and easier to maintain; RL is
+justified when the part pose varies and calibration cannot be guaranteed.
+
+Limitations. These results are from simulation only. The policy was trained in this same
+simulator, which favours it. The camera gives the cube position but not its rotation; a
+classical controller that also measured the rotation would probably improve in the yaw
+conditions. The scripted motion was not optimised for speed, so its longer time (about 11 s
+against 6 s) should not be read as a limit of the classical approach. It also matters for
+the comparison: both controllers retry after a missed grasp, and a slower motion allows fewer
+retries within 29 s, so a faster script could narrow the gap. On the real robot the
+first-attempt rate was lower (7 of 15) than in simulation, so absolute values should not be
+transferred; no scripted pick was tested on the real robot.

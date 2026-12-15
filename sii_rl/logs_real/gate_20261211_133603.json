@@ -1,0 +1,115 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1650
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261211_133603_1_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.045,
+        "blue": 0.003
+      },
+      "cube_pixels": 2817
+    },
+    {
+      "view": "inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+      "image": "gate_20261211_133603_2_view.png",
+      "decision": "REWORK",
+      "face_visible": true,
+      "color": "green",
+      "status": "NOK",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.116,
+        "blue": 0.005
+      },
+      "cube_pixels": 2699
+    }
+  ],
+  "decision": "REWORK",
+  "decided_at": "inspection: inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        13.7,
+        -22.0
+      ],
+      "robot_m": [
+        0.2187,
+        -0.2204
+      ],
+      "frames": "4/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        7.3,
+        23.0
+      ],
+      "robot_m": [
+        0.155,
+        0.2298
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": {
+    "mode": "rl",
+    "policy": "sii_pick_cube_v8_model2400.deploy.npz",
+    "offset_cm": 0.26091142682702384,
+    "drop_point": [
+      0.15473221297920448,
+      0.22990789544231316,
+      0.08
+    ],
+    "bin": "REWORK"
+  },
+  "bins_before_drop": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        13.7,
+        -21.9
+      ],
+      "robot_m": [
+        0.2188,
+        -0.2192
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        7.3,
+        23.1
+      ],
+      "robot_m": [
+        0.1547,
+        0.2299
+      ],
+      "frames": "5/5"
+    }
+  },
+  "stop_reason": "SUCESSO: cubo largado no contentor REWORK",
+  "cube_start": [
+    0.24136319319267593,
+    -0.07624702823399801,
+    0.0125
+  ]
+}

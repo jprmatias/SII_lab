@@ -1,0 +1,38 @@
+{
+  "floor": {
+    "decision": "REWORK",
+    "face_visible": true,
+    "color": "green",
+    "status": "NOK",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.548,
+      "blue": 0.0
+    },
+    "cube_pixels": 1593
+  },
+  "views": [
+    {
+      "view": "lado 3 (wrist roll +55 deg)",
+      "image": "gate_20261126_143358_1_view.png",
+      "decision": "REWORK",
+      "face_visible": true,
+      "color": "green",
+      "status": "NOK",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.484,
+        "blue": 0.0
+      },
+      "cube_pixels": 1467
+    }
+  ],
+  "decision": "REWORK",
+  "decided_at": "floor",
+  "stop_reason": "SUCESSO: cubo no ponto de inspe\u00e7\u00e3o durante 2 s",
+  "cube_start": [
+    0.23234690155680443,
+    -0.026550381307550514,
+    0.0125
+  ]
+}

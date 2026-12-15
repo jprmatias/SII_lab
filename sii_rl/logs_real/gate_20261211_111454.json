@@ -1,0 +1,105 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1532
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261211_111454_1_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.004
+      },
+      "cube_pixels": 3678
+    },
+    {
+      "view": "inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+      "image": "gate_20261211_111454_2_view.png",
+      "decision": "OK",
+      "face_visible": true,
+      "color": "red",
+      "status": "OK",
+      "ratios": {
+        "red": 0.119,
+        "green": 0.003,
+        "blue": 0.0
+      },
+      "cube_pixels": 3403
+    }
+  ],
+  "decision": "OK",
+  "decided_at": "inspection: inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        10.8,
+        -20.7
+      ],
+      "robot_m": [
+        0.1819,
+        -0.2029
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.9,
+        21.9
+      ],
+      "robot_m": [
+        0.1822,
+        0.2229
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": null,
+  "bins_before_drop": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        10.8,
+        -20.7
+      ],
+      "robot_m": [
+        0.1813,
+        -0.2032
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.8,
+        21.9
+      ],
+      "robot_m": [
+        0.1815,
+        0.223
+      ],
+      "frames": "5/5"
+    }
+  },
+  "stop_reason": "Movimento recusado: fora do alcance dos motores (wrist_flex +89 deg).",
+  "cube_start": [
+    0.21774617749329483,
+    0.003955020195546904,
+    0.0125
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1371
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261126_150744_1_view.png",
+      "decision": "OK",
+      "face_visible": true,
+      "color": "red",
+      "status": "OK",
+      "ratios": {
+        "red": 0.42,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 3647
+    }
+  ],
+  "decision": "OK",
+  "decided_at": "inspection: inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+  "stop_reason": "SUCESSO: cubo no ponto de inspe\u00e7\u00e3o durante 2 s",
+  "cube_start": [
+    0.2010065232608495,
+    -0.057586561018899037,
+    0.0125
+  ]
+}

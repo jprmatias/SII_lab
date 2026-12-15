@@ -1,0 +1,57 @@
+﻿ensaio;gate;politica_pick;largada;cubo_x_cm;cubo_y_cm;tentativas_rejeitadas;cubo_na_garra;tempo_pick_s;tempo_ate_largar_s;tempo_largada_rl_s;cor_verdadeira;decisao;decidida_em;largou_em;desvio_estimado_cm;passos_atrasados;fim
+20261124_140330;;v7_model1600;nenhuma;23.4;5.4;0;;35.3;;;?;;;;;0;tempo esgotado (35 s)
+20261124_140853;;v7_model1600;nenhuma;23.4;5.4;0;;20.6;;;?;;;;;0;Ctrl+C
+20261124_143104;;v7_model1600;nenhuma;23.4;5.4;0;programa;9.1;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_143752;;v7_model1600;nenhuma;20.4;-7.6;1;programa;15.8;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_144051;;v7_model1600;nenhuma;17.2;1.9;5;programa;28.1;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_144155;;v7_model1600;nenhuma;24.5;-4.1;0;programa;10.4;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_144327;;v7_model1600;nenhuma;24.0;-5.5;0;programa;11.1;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_144452;;v7_model1600;nenhuma;22.7;-2.6;2;programa;17.5;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_144559;;v7_model1600;nenhuma;23.6;-9.0;0;programa;12.7;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_144745;;v7_model1600;nenhuma;24.2;-8.6;0;programa;12.4;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_145043;;v7_model1600;nenhuma;22.8;9.8;0;programa;10.4;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261124_151702;;v7_model1600;nenhuma;23.6;-6.8;0;programa;11.4;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s | inspeção: branco -> INDEFINIDO
+20261124_152014;;v7_model1600;nenhuma;24.2;5.8;0;programa;9.3;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s | inspeção: branco -> INDEFINIDO
+20261124_152258;;v7_model1600;nenhuma;20.7;6.8;0;programa;9.3;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s | inspeção: branco -> INDEFINIDO
+20261124_152720;;v7_model1600;nenhuma;24.0;-10.7;0;;13.0;;;?;;;;;0;Ctrl+C
+20261124_152910;;v7_model1600;nenhuma;23.5;-7.5;0;programa;12.0;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s | inspeção: branco -> INDEFINIDO
+20261124_161117;;v7_model1600;nenhuma;24.9;7.8;0;programa;9.3;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s | inspeção: azul -> REWORK
+20261124_164825;20261124_164544;v7_model1600;nenhuma;22.6;-4.1;0;True;10.6;;;verde;REWORK;inspection: ponta;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_141157;20261126_140820;v7_model1600;nenhuma;23.0;5.6;0;True;9.2;;;?;REWORK;fallback;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_142530;20261126_141729;v7_model1600;nenhuma;22.1;-12.1;0;False;13.6;;;?;REWORK;fallback;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_142913;20261126_142618;v7_model1600;nenhuma;21.5;12.1;0;;10.7;;;?;;;;;0;Ctrl+C
+20261126_143302;20261126_142930;v7_model1600;nenhuma;20.4;-6.4;0;True;11.3;;;verde;REWORK;fallback;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_143805;20261126_143358;v7_model1600;nenhuma;23.2;-2.7;0;False;12.1;;;verde;REWORK;floor;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_144439;20261126_144355;v7_model1600;nenhuma;21.5;-3.8;0;;7.0;;;?;;;;;0;Ctrl+C
+20261126_144716;20261126_144445;v7_model1600;nenhuma;21.5;-1.9;0;True;9.6;;;verde;REWORK;inspection: inclinada 1;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_145228;20261126_144932;v7_model1600;nenhuma;21.1;4.3;0;True;9.2;;;azul;REWORK;inspection: inclinada 2;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_145552;20261126_145251;v7_model1600;nenhuma;21.0;-3.0;0;True;9.8;;;azul;REWORK;inspection: inclinada 1;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_145947;20261126_145635;v7_model1600;nenhuma;20.0;-3.3;0;True;9.8;;;azul;REWORK;inspection: inclinada 3;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_150330;20261126_150014;v7_model1600;nenhuma;21.5;9.0;0;True;9.9;;;vermelho;REWORK;fallback;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_150640;20261126_150452;v7_model1600;nenhuma;25.1;-8.8;0;;12.9;;;?;;;;;0;Ctrl+C
+20261126_151014;20261126_150744;v7_model1600;nenhuma;20.1;-5.8;0;True;11.2;;;vermelho;OK;inspection: inclinada 1;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_152434;20261126_152234;v7_model1600;nenhuma;20.2;-11.3;1;True;16.2;;;vermelho;REWORK;fallback;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_152704;20261126_152522;v7_model1600;nenhuma;22.2;10.8;0;True;10.7;;;vermelho;OK;inspection: inclinada 3;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_160327;20261126_153229;v7_model1600;nenhuma;19.8;-5.3;0;True;11.0;;;vermelho;OK;inspection: inclinada 1;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261126_160523;20261126_160334;v7_model1600;nenhuma;23.1;-3.4;1;True;16.0;;;vermelho;OK;inspection: inclinada 1;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261210_153749;;v7_model1600;nenhuma;23.3;5.8;0;programa;9.1;;;?;;;;;2;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261210_154430;20261210_154218;v7_model1600;programada;21.4;6.0;0;True;9.3;;;?;REWORK;fallback;;;0;Movimento recusado: fora do alcance dos motores (wrist_flex +89 deg).
+20261211_104914;20261211_104717;v7_model1600;programada;21.0;-1.3;0;True;19.8;;;azul;PICK FAILED;no cube in the gripper;;;87;FALHOU: a câmara não vê o cubo na garra (pick-up falhado)
+20261211_110757;20261211_110653;v7_model1600;programada;20.9;-5.9;0;;0.4;;;?;;;;;2;Ctrl+C
+20261211_111038;20261211_110903;v7_model1600;programada;20.8;-5.9;8;;49.1;;;?;;;;;134;tempo esgotado (35 s)
+20261211_111709;20261211_111454;v7_model1600;programada;21.8;0.4;4;True;26.3;;;vermelho;OK;inspection: inclinada 2;;;0;Movimento recusado: fora do alcance dos motores (wrist_flex +89 deg).
+20261211_114616;20261211_114346;v7_model1600;programada;21.8;-2.7;1;True;13.5;;;vermelho;OK;inspection: inclinada 1;OK;0.62;0;SUCESSO: cubo largado no contentor OK
+20261211_115206;;v7_model1600;nenhuma;24.4;-8.0;2;programa;18.8;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261211_115307;;v7_model1600;nenhuma;24.6;6.6;1;programa;13.4;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261211_115434;;v7_model1600;nenhuma;17.5;-10.5;2;programa;21.0;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261211_115627;;v7_model1600;nenhuma;17.5;9.0;0;programa;9.5;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261211_115943;;v7_model1600;nenhuma;21.4;0.2;0;programa;8.8;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261211_120059;;v7_model1600;nenhuma;25.8;0.4;0;programa;8.9;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261211_120150;;v7_model1600;nenhuma;18.8;0.4;0;programa;9.1;;;?;;;;;0;SUCESSO: cubo no ponto de inspeção durante 2 s
+20261211_120448;20261211_120303;v7_model1600;rl;21.6;-4.7;1;True;13.8;61.8;7.1;verde;REWORK;inspection: inclinada 1;REWORK;0.55;0;SUCESSO: cubo largado no contentor REWORK
+20261211_121416;20261211_120935;v7_model1600;rl;23.2;-1.4;1;True;13.0;60.3;6.2;verde;REWORK;inspection: inclinada 1;REWORK;0.31;0;SUCESSO: cubo largado no contentor REWORK
+20261211_121912;20261211_121630;v7_model1600;rl;21.4;-0.1;0;True;8.9;56.2;6.2;vermelho;OK;inspection: inclinada 1;OK;0.49;0;SUCESSO: cubo largado no contentor OK
+20261211_132455;20261211_132325;v71_model2500;rl;22.3;-5.7;1;False;14.4;;;?;;;;;0;Ctrl+C
+20261211_133546;20261211_133406;v71_model2500;rl;21.8;3.8;0;True;9.4;;;verde;REWORK;inspection: inclinada 1;;;0;"Contentores não encontrados antes de largar: REWORK: 2 marks (need exactly 1); OK: 1 marks (need exactly 1)"
+20261211_133910;20261211_133603;v71_model2500;rl;24.1;-7.6;1;True;15.8;71.7;6.8;verde;REWORK;inspection: inclinada 2;REWORK;0.26;0;SUCESSO: cubo largado no contentor REWORK
+20261211_135118;20261211_134835;v71_model2500;rl;25.2;12.1;0;True;10.8;59.2;8.1;vermelho;OK;inspection: inclinada 1;OK;0.24;0;SUCESSO: cubo largado no contentor OK

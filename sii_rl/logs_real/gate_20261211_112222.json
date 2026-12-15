@@ -1,0 +1,48 @@
+{
+  "floor": null,
+  "views": [],
+  "decision": "OK",
+  "decided_at": "simulado",
+  "bins": {
+    "ok": true,
+    "reason": "simulado",
+    "OK": {
+      "ruler_cm": [
+        12.0,
+        21.5
+      ],
+      "robot_m": [
+        0.1937,
+        0.2192
+      ],
+      "frames": "-"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        12.0,
+        -21.5
+      ],
+      "robot_m": [
+        0.1937,
+        -0.2108
+      ],
+      "frames": "-"
+    }
+  },
+  "drop": {
+    "mode": "programada",
+    "offset_cm": 0.1258551157974417,
+    "drop_point": [
+      0.19369999999999998,
+      0.2192,
+      0.08
+    ],
+    "bin": "OK"
+  },
+  "stop_reason": "SUCESSO: cubo largado no contentor OK",
+  "cube_start": [
+    0.2237,
+    0.0042,
+    0.0125
+  ]
+}

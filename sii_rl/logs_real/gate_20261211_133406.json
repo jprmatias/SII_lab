@@ -1,0 +1,71 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1559
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261211_133406_1_view.png",
+      "decision": "REWORK",
+      "face_visible": true,
+      "color": "green",
+      "status": "NOK",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.402,
+        "blue": 0.0
+      },
+      "cube_pixels": 2975
+    }
+  ],
+  "decision": "REWORK",
+  "decided_at": "inspection: inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        9.5,
+        21.9
+      ],
+      "robot_m": [
+        0.1766,
+        0.2181
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.9,
+        -20.9
+      ],
+      "robot_m": [
+        0.1905,
+        -0.2095
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": null,
+  "bins_before_drop": {
+    "ok": false,
+    "reason": "REWORK: 2 marks (need exactly 1); OK: 1 marks (need exactly 1)",
+    "OK": null,
+    "REWORK": null
+  },
+  "stop_reason": "Contentores n\u00e3o encontrados antes de largar: REWORK: 2 marks (need exactly 1); OK: 1 marks (need exactly 1)",
+  "cube_start": [
+    0.21836746509780935,
+    0.038051916998148264,
+    0.0125
+  ]
+}

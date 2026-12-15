@@ -1,0 +1,66 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1301
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261126_150014_1_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 3622
+    },
+    {
+      "view": "inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+      "image": "gate_20261126_150014_2_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.005
+      },
+      "cube_pixels": 3645
+    },
+    {
+      "view": "inclinada 3 (fingers 45 deg from the camera, wrist -125 deg)",
+      "image": "gate_20261126_150014_3_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.038,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 3528
+    }
+  ],
+  "decision": "REWORK",
+  "decided_at": "fallback (no colour seen)",
+  "stop_reason": "SUCESSO: cubo no ponto de inspe\u00e7\u00e3o durante 2 s",
+  "cube_start": [
+    0.21517274380580897,
+    0.0898106994656352,
+    0.0125
+  ]
+}

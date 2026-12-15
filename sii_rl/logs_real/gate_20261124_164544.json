@@ -1,0 +1,80 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1358
+  },
+  "views": [
+    {
+      "view": "lado 3 (wrist roll +55 deg)",
+      "image": "gate_20261124_164544_1_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.004,
+        "green": 0.0,
+        "blue": 0.002
+      },
+      "cube_pixels": 2380
+    },
+    {
+      "view": "lado 2 (wrist roll -35 deg)",
+      "image": "gate_20261124_164544_2_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 487
+    },
+    {
+      "view": "lado 1 (wrist roll -125 deg)",
+      "image": "gate_20261124_164544_3_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 577
+    },
+    {
+      "view": "ponta (fingertips 31 deg from the camera)",
+      "image": "gate_20261124_164544_4_view.png",
+      "decision": "REWORK",
+      "face_visible": true,
+      "color": "green",
+      "status": "NOK",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.421,
+        "blue": 0.0
+      },
+      "cube_pixels": 3281
+    }
+  ],
+  "decision": "REWORK",
+  "decided_at": "inspection: ponta (fingertips 31 deg from the camera)",
+  "stop_reason": "SUCESSO: cubo no ponto de inspe\u00e7\u00e3o durante 2 s",
+  "cube_start": [
+    0.22636975351009198,
+    -0.041185851822005036,
+    0.0125
+  ]
+}

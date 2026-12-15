@@ -1,0 +1,23 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1471
+  },
+  "views": [],
+  "decision": null,
+  "decided_at": null,
+  "stop_reason": "Ctrl+C",
+  "cube_start": [
+    0.21456375908388275,
+    -0.038010374522937214,
+    0.0125
+  ]
+}

@@ -1,0 +1,75 @@
+MÉTRICAS DOS ENSAIOS NO ROBÔ REAL
+Gerado por sii_rl/metricas.py a partir de sii_rl/logs_real/. IC = intervalo de confiança (Wilson).
+
+1. CICLO COMPLETO (pick, inspeção, decisão, largada) - 11/12, depois da recalibração
+   Ciclos completos: 6/8 = 75% (IC 95%: 41-93%)
+   Largadas feitas: 6 (5 com RL/v8, 1 programada); contentor certo para a cor do cubo: 6/6
+   Ciclos não completos:
+     20261211_132455: garra vazia na inspeção, parado pelo operador
+     20261211_133546: Contentores não encontrados antes de largar: REWORK: 2 marks (need exactly 1); OK: 1 marks (need exactly 1)
+
+2. TEMPO (ciclos com largada RL)
+   Do início do pick até abrir a garra: média 62 s, mín 56, máx 72 (n=5)
+   Só o pick (até segurar 2 s no ponto de inspeção): mediana 11.9 s, mín 8.8, máx 21.0 (n=14)
+   Só o transporte da v8: média 6.9 s
+   Não inclui a ida à pose inicial (~10 s), a volta ao repouso (~13 s) nem os ENTER.
+
+3. PICK
+   11/12 depois da recalibração: cubo na garra 14/15 = 93% (IC 95%: 70-99%)
+                                 à primeira    7/15 = 47% (IC 95%: 25-70%)
+     v71_model2500: na garra 3/4, à primeira 2/4
+     v7_model1600: na garra 11/11, à primeira 5/11
+   26/11 (só ensaios com fotografia): na garra 12/14 = 86% (IC 95%: 60-96%)
+                                      à primeira 10/14 = 71% (IC 95%: 45-88%)
+   Nota: em 7 dos 15 ensaios de 11/12 não há fotografia da garra; conta o que o programa disse.
+
+4. DECISÃO DE COR - matriz de confusão (cor verdadeira vista nas fotografias)
+                          decidiu OK   decidiu REWORK
+   cubo vermelho (bom)           8            2
+   cubo verde/azul (NOK)         0           11
+   Exatidão:                   19/21 = 90% (IC 95%: 71-97%)
+   Falsos aceites (NOK -> OK): 0/11 = 0% (IC 95%: 0-26%)
+   Falsos rejeites (bom -> REWORK): 2/10 = 20% (IC 95%: 6-51%)
+   Decisões por omissão (cor não vista -> REWORK): 6 de 24
+   Fora da matriz: decisões em que a fotografia não mostra a cor: 20261126_140820, 20261126_141729, 20261210_154218
+   O ensaio 20261211_104717 (azul) deu PICK FAILED com o cubo na garra: também está fora.
+
+5. COMUNICAÇÃO COM OS MOTORES (ciclo de 20 ms; passos acima de 40 ms)
+   Depois de ligar o carregador (11/12, 15 ensaios): no máximo 0 por ensaio
+   Em bateria: 134 (20261211_111038), 87 (20261211_104914)
+
+6. CALIBRAÇÃO DO BRAÇO (6 toques na cartolina, 11/12; toque mal escrito corrigido)
+                               antes        depois      alvo
+   Altura da ponta (mm)        -29 a -14    -3 a +8     +-5
+   Variação entre toques (mm)  14,8         10,9        <= 10
+   Erro à régua, pior (mm)     36,6         15,4        < 10
+   Melhorou muito, mas ficou ligeiramente fora dos alvos.
+
+7. SIMULAÇÃO (código de controlo real, garra mole, erro da câmara +-8 mm, 10 graus/s)
+   Pick, 192 episódios por linha, muitos cubos nos cantos da zona:
+                                            levantou   segurou no ponto*   à primeira
+     v7                                      93,2%        68,8%              ~62%
+     v7.1                                    97,4%        81,8%              ~59%
+     v7, zero das juntas com erro +-2 graus  92,2%        68,2%              ~54%
+     v7.1, idem                              93,2%        77,1%              ~54%
+     * a menos de 2 cm do ponto de inspeção durante 2 s seguidos.
+     O checkpoint da v7.1 foi escolhido entre três neste mesmo teste, por isso os 97,4% e
+     81,8% são um pouco otimistas. A v7.1 NÃO melhorou a taxa "à primeira".
+   Largada da v8 (checkpoint 2400), 128 episódios:
+     largou em 116 de 119; caiu dentro do contentor em 94% (12,5 cm) e 73% (9,5 cm) dos
+     episódios que chegaram à inspeção. Os contentores reais têm 10 cm.
+
+8. DETEÇÃO DOS CONTENTORES (câmara real, 11/12 à tarde, sem mexer o braço)
+   Limite de escuro fixo: 0/10. Limite relativo ao branco dos contentores: 10/10.
+   Uma só cena e uma só luz; ainda não usado num ciclo completo.
+
+CUIDADOS AO USAR ESTES NÚMEROS
+   - São poucos ensaios: apresentem sempre o número (6 de 8) e não só a percentagem.
+   - O "desvio_estimado_cm" da tabela é a estimativa do programa ao abrir a garra, pela
+     posição do braço. Ninguém mediu onde o cubo ficou.
+   - A cor verdadeira foi vista nas fotografias depois dos ensaios, não anotada na altura.
+   - As políticas mudaram entre ensaios (v7 e v7.1) e o código também foi sendo corrigido.
+   - No robô real não há pick programado nem imitação (ACT) para comparar com o RL. A
+     comparação clássico vs RL (comparacao_classico_rl.txt) é só em simulação.
+   - Na secção 7 o ponto de inspeção varia entre ensaios (como no treino); na comparação
+     clássico vs RL é fixo. Por isso a v7.1 tem 82% numa e ~99% na outra no critério de 2 cm.

@@ -1,0 +1,52 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1329
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261126_144932_1_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 3657
+    },
+    {
+      "view": "inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+      "image": "gate_20261126_144932_2_view.png",
+      "decision": "REWORK",
+      "face_visible": true,
+      "color": "blue",
+      "status": "NOK",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.132
+      },
+      "cube_pixels": 3767
+    }
+  ],
+  "decision": "REWORK",
+  "decided_at": "inspection: inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+  "stop_reason": "SUCESSO: cubo no ponto de inspe\u00e7\u00e3o durante 2 s",
+  "cube_start": [
+    0.21134511009126128,
+    0.04335633140414659,
+    0.0125
+  ]
+}

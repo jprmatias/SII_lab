@@ -1,0 +1,119 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1571
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261210_154218_1_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.005,
+        "blue": 0.0
+      },
+      "cube_pixels": 3338
+    },
+    {
+      "view": "inclinada 2 (fingers 45 deg from the camera, wrist -35 deg)",
+      "image": "gate_20261210_154218_2_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.002,
+        "blue": 0.0
+      },
+      "cube_pixels": 3565
+    },
+    {
+      "view": "inclinada 3 (fingers 45 deg from the camera, wrist -125 deg)",
+      "image": "gate_20261210_154218_3_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.003,
+        "blue": 0.0
+      },
+      "cube_pixels": 3554
+    }
+  ],
+  "decision": "REWORK",
+  "decided_at": "fallback (no colour seen)",
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        11.6,
+        -23.9
+      ],
+      "robot_m": [
+        0.19,
+        -0.235
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.3,
+        23.7
+      ],
+      "robot_m": [
+        0.177,
+        0.2412
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": null,
+  "bins_before_drop": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        11.6,
+        -23.9
+      ],
+      "robot_m": [
+        0.1896,
+        -0.2353
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.3,
+        23.7
+      ],
+      "robot_m": [
+        0.1767,
+        0.2411
+      ],
+      "frames": "5/5"
+    }
+  },
+  "stop_reason": "Movimento recusado: fora do alcance dos motores (wrist_flex +89 deg).",
+  "cube_start": [
+    0.2143826113670229,
+    0.05986644997053443,
+    0.0125
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "floor": null,
+  "views": [],
+  "decision": "REWORK",
+  "decided_at": "simulado",
+  "bins": {
+    "ok": true,
+    "reason": "simulado",
+    "OK": {
+      "ruler_cm": [
+        12.0,
+        21.5
+      ],
+      "robot_m": [
+        0.1937,
+        0.2192
+      ],
+      "frames": "-"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        12.0,
+        -21.5
+      ],
+      "robot_m": [
+        0.1937,
+        -0.2108
+      ],
+      "frames": "-"
+    }
+  },
+  "drop": {
+    "mode": "rl",
+    "policy": "sii_pick_cube_v8_model2400.deploy.npz",
+    "offset_cm": 0.1694915695664478,
+    "drop_point": [
+      0.19369999999999998,
+      -0.2108,
+      0.0815
+    ],
+    "bin": "REWORK"
+  },
+  "stop_reason": "SUCESSO: cubo largado no contentor REWORK",
+  "cube_start": [
+    0.2137,
+    0.0042,
+    0.0125
+  ]
+}

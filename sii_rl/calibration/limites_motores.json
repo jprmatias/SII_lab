@@ -1,0 +1,22 @@
+{
+  "shoulder_pan": [
+    620,
+    2811
+  ],
+  "shoulder_lift": [
+    865,
+    3251
+  ],
+  "elbow_flex": [
+    885,
+    3088
+  ],
+  "wrist_flex": [
+    714,
+    3059
+  ],
+  "wrist_roll": [
+    0,
+    4095
+  ]
+}

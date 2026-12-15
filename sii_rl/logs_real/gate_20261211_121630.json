@@ -1,0 +1,101 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1529
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261211_121630_1_view.png",
+      "decision": "OK",
+      "face_visible": true,
+      "color": "red",
+      "status": "OK",
+      "ratios": {
+        "red": 0.331,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 2954
+    }
+  ],
+  "decision": "OK",
+  "decided_at": "inspection: inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        9.5,
+        21.8
+      ],
+      "robot_m": [
+        0.1763,
+        0.2179
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.9,
+        -21.1
+      ],
+      "robot_m": [
+        0.1905,
+        -0.2112
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": {
+    "mode": "rl",
+    "policy": "sii_pick_cube_v8_model2400.deploy.npz",
+    "offset_cm": 0.4891946843147034,
+    "drop_point": [
+      0.17578045626649885,
+      0.21831523199265257,
+      0.08
+    ],
+    "bin": "OK"
+  },
+  "bins_before_drop": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        9.4,
+        21.9
+      ],
+      "robot_m": [
+        0.1758,
+        0.2183
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.8,
+        -21.1
+      ],
+      "robot_m": [
+        0.1899,
+        -0.212
+      ],
+      "frames": "5/5"
+    }
+  },
+  "stop_reason": "SUCESSO: cubo largado no contentor OK",
+  "cube_start": [
+    0.2143891045765349,
+    -0.0006844482118363316,
+    0.0125
+  ]
+}

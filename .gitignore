@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# MuJoCo / training output
+MUJOCO_LOG.TXT
+logs/
+*.tfevents.*
+
+# New robot runs write full-size PNG pictures; the delivered ones are JPEG
+sii_rl/logs_real/*.png
+
+# Calibration backups made by the calibration scripts
+sii_rl/calibration/*_backup.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

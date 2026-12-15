@@ -1,0 +1,50 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1469
+  },
+  "views": [],
+  "decision": null,
+  "decided_at": null,
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        10.7,
+        -21.0
+      ],
+      "robot_m": [
+        0.1803,
+        -0.2062
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.8,
+        21.9
+      ],
+      "robot_m": [
+        0.1821,
+        0.2228
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": null,
+  "stop_reason": "Ctrl+C",
+  "cube_start": [
+    0.20866515486642004,
+    -0.05917873583863869,
+    0.0125
+  ]
+}

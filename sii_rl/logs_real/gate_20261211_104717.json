@@ -1,0 +1,65 @@
+{
+  "floor": {
+    "decision": "UNKNOWN",
+    "face_visible": false,
+    "color": null,
+    "status": "INSUFFICIENT_EVIDENCE",
+    "ratios": {
+      "red": 0.0,
+      "green": 0.0,
+      "blue": 0.0
+    },
+    "cube_pixels": 1455
+  },
+  "views": [
+    {
+      "view": "inclinada 1 (fingers 45 deg from the camera, wrist +55 deg)",
+      "image": "gate_20261211_104717_1_view.png",
+      "decision": "UNKNOWN",
+      "face_visible": false,
+      "color": null,
+      "status": "INSUFFICIENT_EVIDENCE",
+      "ratios": {
+        "red": 0.0,
+        "green": 0.0,
+        "blue": 0.0
+      },
+      "cube_pixels": 8
+    }
+  ],
+  "decision": "PICK FAILED",
+  "decided_at": "no cube in the gripper",
+  "bins": {
+    "ok": true,
+    "reason": "ok",
+    "OK": {
+      "ruler_cm": [
+        10.6,
+        -20.9
+      ],
+      "robot_m": [
+        0.18,
+        -0.2052
+      ],
+      "frames": "5/5"
+    },
+    "REWORK": {
+      "ruler_cm": [
+        10.8,
+        21.9
+      ],
+      "robot_m": [
+        0.182,
+        0.2233
+      ],
+      "frames": "5/5"
+    }
+  },
+  "drop": null,
+  "stop_reason": "FALHOU: a c\u00e2mara n\u00e3o v\u00ea o cubo na garra (pick-up falhado)",
+  "cube_start": [
+    0.2096114438780338,
+    -0.012695335347507684,
+    0.0125
+  ]
+}
