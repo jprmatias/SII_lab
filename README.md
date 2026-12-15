@@ -100,13 +100,6 @@ Details in `sii_rl/resultados/`:
 | `comparacao_classico_rl_en.png` | The same as a figure |
 | `texto_relatorio_comparacao.txt` | Text of the comparison for the report |
 
-Short version:
-
-- **Real robot, 11 Dec 2026:** 6 of 8 complete cycles; 6 of 6 cubes in the correct bin; v8 drop 5 of 5; about 62 s per cycle.
-- **Colour decision on the real robot:** 19 of 21 correct, no defective cube accepted.
-- **Simulation, classical vs RL** (102 trials per condition): the fixed trajectory drops to 32% with the cube 20 mm off; with camera guidance the classical controller recovers most of it; RL (v7.1) stays at 95–100% in every condition, including a rotated cube and a 2° joint calibration error.
-
-![Classical vs RL in simulation](sii_rl/resultados/comparacao_classico_rl_en.png)
 
 ## Notes on the logs (`sii_rl/logs_real/`)
 
