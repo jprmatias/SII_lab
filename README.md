@@ -121,4 +121,4 @@ To keep the repository small the pictures were converted from PNG to JPEG. The J
 
 ## Licence
 
-MIT licence ([LICENSE](LICENSE)), for all the code in this repository, including `color_detection/`. The only exception is `sii_rl/models/so101_menagerie/`, which is MuJoCo Menagerie (Apache 2.0).
+The third-party SO-101 model in `sii_rl/models/so101_menagerie/` remains under the [Apache License 2.0](sii_rl/models/so101_menagerie/LICENSE).
