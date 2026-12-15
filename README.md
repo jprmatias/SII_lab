@@ -19,7 +19,6 @@ Main entry point: [`sii_rl/real/executar_pick.py`](sii_rl/real/executar_pick.py)
 
 | Path | What it is |
 |---|---|
-| `LEIA-ME_SETUP.txt` | Step-by-step setup and robot test guide (Portuguese) |
 | `color_detection/` | Colour decision package (quality gate), with its own README and tests |
 | `sii_rl/sii_cell.py` | Simulation tasks (MuJoCo Playground): `SIIPickCubeDeploy10dps` (v7), `SIIPickCubeRobust10dps` (v7.1), `SIIPickCubeBins10dps` (v8) |
 | `sii_rl/cell_geometry.py` | Measured geometry of the cell (card, bins, inspection point) |
@@ -57,7 +56,7 @@ Two Python environments (WSL Ubuntu):
 - **Robot:** Python 3.12, `sii_rl/real/requirements-robot-lock.txt` (CPU only).
 - **Simulation:** Python 3.13 + MuJoCo Playground on a GPU, `sii_rl/requirements-lock.txt`.
 
-Full setup in `LEIA-ME_SETUP.txt` (section 2). Keep `sii_rl/` and `color_detection/` side by side.
+Keep `sii_rl/` and `color_detection/` side by side.
 
 **Without the robot** (robot environment, from `sii_rl/`):
 
